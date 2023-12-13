@@ -29,6 +29,8 @@ cd hawk/
 poetry install -E scout -E home
 ```
 
+## Running the Hawk scout
+
 At this point, Hawk has been installed and you can open a new terminal window and start a scout. Once started it will wait for a `hawk_home` instance to send it a new mission configuration.
 
 ```bash
