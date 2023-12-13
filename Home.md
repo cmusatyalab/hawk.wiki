@@ -1,1 +1,1 @@
-Welcome to the hawk wiki!
+Welcome to the Hawk wiki!
