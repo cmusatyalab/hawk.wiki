@@ -15,40 +15,6 @@ poetry export -E home -E scout > requirements.txt
 poetry run pip download -r requirements.txt -d packages/
 ```
 
-Nothing below this line has been tested.
-
-Actually installing these in a poetry development environment may be more
-difficult. There is some discussion about setting up your own local PyPI
-server, but that requires changing pyproject.toml which in turn makes the
-poetry believe the poetry.lock is out of data.
-
-An easier (but completely untested) method may be to build a pip installable
-wheel for Hawk itself and then handle the virtualenv and pip installation
-yourself.
-
-```bash
-poetry build
-cp dist/hawk-*.whl packages/
-pip install --no-index --find-links packages/ hawk[home,scout]
-```
-
-You can then move everything in the packages folder to the offline system and
-install with 
-
-
-It may also be possible to do an `editable pip install`, in which case we don't
-need to use poetry to build a wheel although we do need to pull down an extra
-poetry-core dependency.
-
-```bash
-# on the connected system download the additional poetry-core package
-poetry run pip download -d packages/ poetry-core
-
-# on the offline system
-pip install --no-index --find-links packages/ -e .
-```
-Nothing below this line has been tested.
-
 Actually installing these in a poetry development environment may be more
 difficult. There is some discussion about setting up your own local PyPI
 server, but that requires changing `pyproject.toml` which in turn makes the
