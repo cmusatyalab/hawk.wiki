@@ -32,6 +32,7 @@ git clone https://github.com/cmusatyalab/hawk.git
 cd hawk/
 poetry install -E scout -E home
 ```
+These commands install all package dependencies required for both home and scouts on the current system to run a Hawk mission.
 
 ## Running the Hawk scout
 
@@ -41,3 +42,4 @@ At this point, Hawk has been installed and you can open a new terminal window an
 cd ~/hawk/
 poetry run hawk_scout
 ```
+If these commands are successful, you should see a log message saying the scout is running.  It is currently waiting for a mission configuration to be sent from home.  
