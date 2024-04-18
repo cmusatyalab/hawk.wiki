@@ -60,7 +60,7 @@ pip install -r dist/requirements-scout.txt
 pip install 'dist/cmuhawk-*.whl[scout]'
 ```
 
-`hawk_deploy` has some additional commands to help automate the deploy, (re)starting, and stopping of the scouts for a mission. This relies on having ssh public keys on the scout servers as well as a mission config file with a 'deploy' section to indicate which machines will run scouts and the user/port information to deploy the Hawk scout components. If a mission config has a `deploy:` configuration section it doesn't need to include the top-level list of `scouts` since that information will be extracted from the deploy config.
+`hawk_deploy` has some additional commands to help automate the deployment, (re)starting, and stopping of scouts for a mission. This relies on having ssh public keys on the scout servers as well as a mission config file with a 'deploy' section to indicate which machines will run scouts and the user/port information to deploy the Hawk scout components. If a mission config has a `deploy:` configuration section it doesn't need to include the top-level list of `scouts` since that information will be extracted from the deploy config.
 
 ```yaml
 # example deploy config
