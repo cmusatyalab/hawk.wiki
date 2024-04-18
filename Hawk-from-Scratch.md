@@ -42,4 +42,31 @@ At this point, Hawk has been installed and you can open a new terminal window an
 cd ~/hawk/
 poetry run hawk_scout
 ```
-If these commands are successful, you should see a log message saying the scout is running.  It is currently waiting for a mission configuration to be sent from home.  
+If these commands are successful, you should see a log message saying the scout is running.  It is currently waiting for a mission configuration to be sent from home.
+
+## Installing or deploying Hawk home or scout as a python wheel
+
+You still need Poetry on your development host to build the wheel and requirements.txt files, but you will not need Poetry in the environment where Hawk is deployed.
+
+Run the following command to create the wheel and requirements files, (copy them to the deployment), and install them in a virtualenv with pip.
+
+```bash
+cd ~/hawk/
+poetry run hawk_deploy build
+# copy dist/* to deployment
+python3 -m venv venv
+venv/bin/activate
+pip install -r dist/requirements-scout.txt
+pip install dist/cmuhawk-*.whl
+```
+
+`hawk_deploy` has some additional commands to help automate the deploy, (re)starting, and stopping of the scouts for a mission. This relies on having ssh public keys on the scout servers as well as a mission config file with a 'deploy' section to indicate which machines will run scouts and the user/port information to deploy the Hawk scout components. If a mission config has a `deploy:` configuration section it doesn't need to include the top-level list of `scouts` since that information will be extracted from the deploy config.
+
+```yaml
+# example deploy config
+deploy:
+  scouts:
+    - user@host1.fqdn
+    - user@host2.fqdn
+  scout_port: 6100  # possibly the non-default port to run the hawk_scout process
+```
