@@ -44,11 +44,11 @@ poetry run hawk_scout
 ```
 If these commands are successful, you should see a log message saying the scout is running.  It is currently waiting for a mission configuration to be sent from home.
 
-## Installing or deploying Hawk home or scout as a python wheel
+## Installing or deploying Hawk scout as a Python wheel
 
-You still need Poetry on your development host to build the wheel and requirements.txt files, but you will not need Poetry in the environment where Hawk is deployed.
+You still need Poetry on your development host to build the wheel and requirements files, but you will not need Poetry in the environment where Hawk is deployed.
 
-Run the following command to create the wheel and requirements files, (copy them to the deployment), and install them in a virtualenv with pip.
+Run the following command to create the wheel and requirements files, (copy them to the deployment), and install them in a virtualenv with pip. The requirements file is not strictly needed, but it makes sure that the virtualenv is provisioned with the exact same dependencies as the development environment is using, as specified by the Poetry lock file.
 
 ```bash
 cd ~/hawk/
