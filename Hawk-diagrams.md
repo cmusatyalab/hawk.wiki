@@ -2,19 +2,24 @@
 ```mermaid
 sequenceDiagram
   box Edge
-    participant C as Sensor
-    participant S as Hawk Scout
+    participant S2 as Hawk Scout 2
+    participant C as Sensor 1
+    participant S as Scout 1
   end
   box Cloud
     participant H as Hawk Home
     actor U as Human Labeler
   end
   destroy C
-  C->>S: Event stream
+  C->>S: Event stream<br/>(Scout assigns unique objectids for later retrieval)
   S->>S: Inference events with ML model
-  S-->>H: Events with high confidence score (TP/FP)
-  H->>U: Present examples to User
-  U->>H: Decides example is Positive or Negative
-  H->>S: Send label result (positive/negative)
-  S->>S: Train new ML model
+  S-->>H: Events with high confidence score (TP/FP)<br/>(objectid + score + example image)
+  H->>U: Present example image to User
+  U->>H: Decision if example image is Positive or Negative
+  H->>S: Send label result<br/>(objectid + positive/negative)
+  S->>S2: Forward positive<br/>(retrieved event data from objectid)
+  par When new positives > threshold
+    S->>S: Train new ML model
+    S2->>S2: Train new ML model
+  end
 ```
