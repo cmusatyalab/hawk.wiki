@@ -1,6 +1,7 @@
 ## High level overview of Hawk processing pipeline
 ```mermaid
 sequenceDiagram
+  autonumber
   box Edge
     participant S2 as Hawk Scout 2
     participant C as Sensor
