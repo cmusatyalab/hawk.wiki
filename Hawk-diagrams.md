@@ -3,7 +3,7 @@
 sequenceDiagram
   box Edge
     participant S2 as Hawk Scout 2
-    participant C as Sensor 1
+    participant C as Sensor
     participant S as Scout 1
   end
   box Cloud
