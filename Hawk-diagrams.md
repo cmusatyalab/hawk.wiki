@@ -11,7 +11,8 @@ sequenceDiagram
     actor U as Human Labeler
   end
   destroy C
-  C->>S: Event stream<br/>(Scout assigns unique objectids for later retrieval)
+  C->>S: Event stream
+  note over S: Scout assigns unique objectids<br/>to events for later retrieval
   S->>S: Inference events with ML model
   S-->>H: Events with high confidence score (TP/FP)<br/>(objectid + score + example image)
   H->>U: Present example image to User
